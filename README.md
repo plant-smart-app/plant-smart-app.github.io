@@ -1,7 +1,7 @@
 # Plant Smart 🌳
 
-**Team Electrobots · FIRST LEGO League Innovation Project**
-*Plant smart, breathe easy!*
+**Plant smart, breathe easy!**
+
 
 Plant Smart helps people at a plant nursery avoid buying "pollen bomb" trees. Scan a nursery tag or a leaf, and the app:
 
