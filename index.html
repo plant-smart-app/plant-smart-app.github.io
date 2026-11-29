@@ -800,6 +800,21 @@ $("restoreFile").addEventListener("change", async () => {
 renderLib();
 
 // Open in a working state: show a sample result from the demo library.
+// One-tap setup link: https://plant-smart-app.github.io/#setup=<API key>
+// Saves the key on this device only, then removes it from the address bar.
+(function () {
+  const m = location.hash.match(/^#setup=(.+)$/);
+  if (!m) return;
+  const k = decodeURIComponent(m[1]).trim();
+  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
+  if (!/^sk-ant-/.test(k)) return;
+  setKey(k);
+  setTimeout(() => {
+    const st = $("keyState");
+    if (st) st.textContent = "Key saved from the setup link. Tap Test AI to check it.";
+    const d = $("aiSettings"); if (d) d.open = true;
+  }, 0);
+})();
 setStatus();
 showLocal("mulberry");
 
